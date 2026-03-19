@@ -121,6 +121,24 @@
   transform: scale(0.97);
 }
 
+/* ===== ERROR BANNER ===== */
+.errorBanner {
+  margin: 0 var(--space-4) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--color-status-warning) 10%, var(--bg-secondary));
+  border: var(--border-width-thin) solid color-mix(in srgb, var(--color-status-warning) 35%, transparent);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+.errorLink {
+  color: var(--color-accent-active);
+  text-decoration: underline;
+  font-weight: var(--font-weight-medium);
+}
+
 /* Spacer for floating nav */
 .navSpacer {
   height: calc(var(--space-12) + var(--gesture-clearance-bottom) + env(safe-area-inset-bottom, 0px) + var(--space-4));

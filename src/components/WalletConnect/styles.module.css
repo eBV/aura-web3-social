@@ -86,6 +86,50 @@
   background: color-mix(in srgb, var(--color-status-error) 10%, transparent);
 }
 
+/* Wrong network */
+.wrongNetwork {
+  background: color-mix(in srgb, var(--color-status-error) 10%, var(--bg-primary));
+  border-color: var(--color-status-error);
+  color: var(--color-status-error);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Chain switcher button */
+.chainBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  min-height: var(--space-10);
+  transition: background-color var(--duration-fast);
+}
+
+.chainBtn:hover {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.chainIcon {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+/* Logout icon subtle */
+.logoutIcon {
+  opacity: 0.45;
+  margin-left: var(--space-1);
+}
+
+.addressBadge:hover .logoutIcon {
+  opacity: 1;
+  color: var(--color-status-error);
+}
+
 /* Spinner animation */
 @keyframes spin {
   to { transform: rotate(360deg); }

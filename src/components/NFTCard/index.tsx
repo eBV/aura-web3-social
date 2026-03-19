@@ -34,7 +34,7 @@ export function NFTCard({ nft, isLiked, onLike, onClick }: NFTCardProps) {
     onLike(nft.id);
   };
 
-  const displayLikes = nft.likes + (isLiked ? 1 : 0);
+  const displayLikes = (nft.likes ?? 0) + (isLiked ? 1 : 0);
 
   return (
     <article
