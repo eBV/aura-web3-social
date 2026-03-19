@@ -1,0 +1,79 @@
+/* Floating Nav — implements floatingNav design tokens */
+.nav {
+  /* Positioning — gesture-safe */
+  position: fixed;
+  bottom: calc(var(--gesture-clearance-bottom) + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  /* Dimensions */
+  width: 60%;
+  max-width: 280px;
+  height: 3rem; /* 48px — WCAG minimum touch target height */
+
+  /* Layout */
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  /* Style — always uses dark background for contrast */
+  background: var(--color-bg-primary-dark);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-floating-nav);
+
+  /* Performance: promote to own layer */
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Nav item */
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--color-text-secondary-dark);
+  padding: 0 var(--space-3);
+  height: 100%;
+  border-radius: var(--radius-pill);
+  min-width: var(--space-12); /* 48px minimum touch target */
+  position: relative;
+  transition:
+    color var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.item:hover {
+  color: var(--color-text-primary-dark);
+}
+
+.item:active {
+  transform: scale(0.88);
+}
+
+/* Active state */
+.active {
+  color: var(--color-accent-active);
+}
+
+.active:hover {
+  color: var(--color-accent-hover);
+}
+
+/* Active indicator dot */
+.dot {
+  position: absolute;
+  bottom: 6px;
+  width: var(--space-1);
+  height: var(--space-1);
+  background: var(--color-accent-active);
+  border-radius: var(--radius-pill);
+  animation: dotPop var(--duration-fast) var(--easing-decelerate) forwards;
+}
+
+@keyframes dotPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,96 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: var(--border-width-medium) solid var(--text-secondary);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+  min-height: var(--space-10); /* 40px touch target */
+}
+
+.btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--text-primary);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.connecting {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Connected state */
+.connectedGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.addressBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  min-height: var(--space-10);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-web3-wallet-connected);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.address {
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+}
+
+.balance {
+  color: var(--text-secondary);
+  padding-left: var(--space-1);
+  border-left: var(--border-width-thin) solid var(--text-secondary);
+}
+
+.disconnectBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  transition: color var(--duration-fast), background-color var(--duration-fast);
+}
+
+.disconnectBtn:hover {
+  color: var(--color-status-error);
+  background: color-mix(in srgb, var(--color-status-error) 10%, transparent);
+}
+
+/* Spinner animation */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}

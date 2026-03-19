@@ -1,0 +1,203 @@
+/* NFT Card — implements nftCard design tokens */
+.card {
+  background: var(--bg-secondary);
+  border: var(--border-width-thick) solid var(--text-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
+  transition:
+    transform var(--duration-normal) var(--easing-standard),
+    box-shadow var(--duration-normal) var(--easing-standard),
+    border-color var(--duration-normal) var(--easing-standard);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent-active);
+}
+
+.card:active {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Image */
+.imageWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - var(--border-width-thick))
+                 calc(var(--radius-lg) - var(--border-width-thick))
+                 var(--radius-md) var(--radius-md);
+  aspect-ratio: 1 / 1;
+  background: var(--bg-secondary);
+}
+
+.imagePlaceholder {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter var(--duration-slow) var(--easing-decelerate),
+              opacity var(--duration-slow) var(--easing-decelerate),
+              transform var(--duration-slow) var(--easing-standard);
+}
+
+.imageLoading {
+  filter: blur(var(--image-placeholder-blur));
+  opacity: 0;
+}
+
+.imageLoaded {
+  filter: blur(0);
+  opacity: 1;
+}
+
+.card:hover .image {
+  transform: scale(1.03);
+}
+
+/* Hover overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-3);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+.overlayPrice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: var(--color-accent-active);
+  color: var(--color-bg-primary-dark);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+}
+
+/* Info section */
+.info {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.artistRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.avatar {
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  flex-shrink: 0;
+  border: var(--border-width-thin) solid var(--text-secondary);
+}
+
+.artistName {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-1);
+}
+
+.priceGroup {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.priceValue {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.priceCurrency {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+}
+
+/* Like button */
+.likeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  transition:
+    color var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+  /* Minimum 40px touch target via negative margin trick */
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  min-width: var(--space-10);
+  justify-content: center;
+}
+
+.likeBtn:hover {
+  color: var(--color-accent-sunset-pink);
+  background: color-mix(in srgb, var(--color-accent-sunset-pink) 10%, transparent);
+}
+
+.likeBtn:active {
+  transform: scale(0.9);
+}
+
+.liked {
+  color: var(--color-accent-sunset-pink);
+}
+
+.liked:hover {
+  color: var(--color-accent-sunset-pink);
+}

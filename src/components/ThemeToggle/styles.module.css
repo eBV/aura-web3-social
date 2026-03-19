@@ -1,0 +1,25 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  transition:
+    color var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+  flex-shrink: 0;
+}
+
+.toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  transform: scale(1.08);
+}
+
+.toggle:active {
+  transform: scale(0.94);
+}

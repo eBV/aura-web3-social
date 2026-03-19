@@ -1,0 +1,65 @@
+.card {
+  background: var(--bg-secondary);
+  border: var(--border-width-thick) solid transparent;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.avatarRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.avatar {
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.artistName {
+  height: var(--font-size-sm);
+  width: 40%;
+  border-radius: var(--radius-sm);
+}
+
+.title {
+  height: var(--font-size-lg);
+  width: 75%;
+  border-radius: var(--radius-sm);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-1);
+}
+
+.price {
+  height: var(--font-size-base);
+  width: 30%;
+  border-radius: var(--radius-sm);
+}
+
+.like {
+  height: var(--font-size-base);
+  width: 20%;
+  border-radius: var(--radius-sm);
+}
